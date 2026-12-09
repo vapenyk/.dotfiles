@@ -1,0 +1,33 @@
+[backends.pacman]
+description = "Official CachyOS and Arch packages"
+check_cmd = ["pacman", "--version"]
+install_pkg = ["sudo", "pacman", "-S", "--needed"]
+remove_pkg = ["sudo", "pacman", "-Rns"]
+list_installed = ["pacman", "-Qq"]
+
+[backends.paru]
+description = "AUR packages"
+check_cmd = ["bash", "-c", "command -v paru >/dev/null && pacman -Qq -- base-devel >/dev/null"]
+install_self_try = ["sudo", "pacman", "-S", "--needed", "paru"]
+install_self_script = "bootstrap-paru.sh"
+install_pkg = ["paru", "-S", "--needed"]
+remove_pkg = ["paru", "-Rns"]
+list_installed = ["pacman", "-Qq"]
+
+[backends.flatpak]
+description = "Per-user Flathub applications"
+check_cmd = ["flatpak", "--version"]
+install_self = ["sudo", "pacman", "-S", "--needed", "flatpak"]
+install_pkg = ["flatpak", "install", "--user", "flathub"]
+remove_pkg = ["flatpak", "uninstall", "--user"]
+list_installed = ["flatpak", "list", "--user", "--app", "--columns=application"]
+
+[backends.mise]
+description = "User development tools"
+check_cmd = ["mise", "--version"]
+install_self_try = ["sudo", "pacman", "-S", "--needed", "mise"]
+install_self_script = "bootstrap-mise.sh"
+install_pkg = ["mise", "-C", "/", "use", "--global", "--"]
+remove_pkg = ["mise", "-C", "/", "unuse", "--global", "--"]
+list_installed = ["mise", "-C", "/", "ls", "--global", "--installed", "--no-header", "--no-truncate"]
+list_strip_version = true

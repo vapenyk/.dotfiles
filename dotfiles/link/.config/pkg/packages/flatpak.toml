@@ -1,0 +1,15 @@
+[group]
+display = "Flatpak applications"
+priority = 30
+
+[flatpak]
+packages = [
+    "com.github.tchx84.Flatseal",
+    "io.github.flattool.Warehouse",
+    "io.github.kolunmi.Bazaar",
+    "it.mijorus.gearlever",
+    "com.ranfdev.DistroShelf",
+    "com.discordapp.Discord",
+    "org.telegram.desktop",
+    "com.protonvpn.www",
+]

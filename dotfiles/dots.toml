@@ -1,0 +1,14 @@
+[settings]
+backup_dir = "~/.local/state/cachyos-laptop/dots/backups"
+state_dir = "~/.local/state/cachyos-laptop/dots"
+
+[groups.link]
+description = "User configuration files linked from this repository"
+target = "~"
+mode = "link"
+exclude = [".local/bin/README.md"]
+
+[groups.copy]
+description = "Starter configurations copied to the home directory"
+target = "~"
+mode = "seed"

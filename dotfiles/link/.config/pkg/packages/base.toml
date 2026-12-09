@@ -1,0 +1,29 @@
+[group]
+display = "Base"
+priority = 10
+
+[pacman]
+packages = [
+    # Shell and command-line tools
+    "git",
+    "just",
+    "zsh",
+    "wl-clipboard",
+
+    # Build tools and kernel headers
+    "base-devel",
+    "linux-cachyos-headers",
+
+    # Containers
+    "podman",
+    "distrobox",
+
+    # Intel graphics diagnostics
+    "intel-gpu-tools",
+    "libva-utils",
+]
+
+[paru]
+packages = [
+    "tuios-bin",
+]

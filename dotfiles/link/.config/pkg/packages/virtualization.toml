@@ -1,0 +1,18 @@
+[group]
+display = "Virtualization"
+priority = 50
+
+[pacman]
+packages = [
+    # QEMU and guest support
+    "qemu-desktop",
+    "edk2-ovmf",
+    "passt",
+    "swtpm",
+    "virt-viewer",
+]
+
+[paru]
+packages = [
+    "vm-curator-bin",
+]

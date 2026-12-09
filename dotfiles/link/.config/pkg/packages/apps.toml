@@ -1,0 +1,46 @@
+[group]
+display = "Applications"
+priority = 20
+
+[pacman]
+packages = [
+    # Desktop applications
+    "chromium",
+    "kitty",
+    "zed",
+
+    # Command-line tools
+    "bat",
+    "btop",
+    "caligula",
+    "fastfetch",
+    "fzf",
+    "jq",
+    "micro",
+    "ripgrep",
+    "starship",
+    "xz",
+
+    # SSH and credentials
+    "openssh",
+    "pinentry",
+    "rbw",
+
+    # Fonts
+    "ttf-firacode-nerd",
+    "ttf-iosevka-nerd",
+    "ttf-jetbrains-mono-nerd",
+]
+
+[mise]
+packages = [
+    "bun",
+    "claude",
+    "codex",
+    "gh",
+    "node",
+    "opencode",
+    "pi",
+    "ruby",
+    "rust",
+]

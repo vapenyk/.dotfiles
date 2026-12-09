@@ -1,47 +1,38 @@
 # vapenyk dotfiles
 
-Arch Linux - Hyprland
+## CachyOS with Plasma
 
-## install
+The CachyOS setup lives in [`dotfiles/`](dotfiles). `link/` holds files linked into your home directory. `copy/` holds starter configs that can be edited locally. Dots links the [`pkg` executable](dotfiles/link/.local/bin/pkg) to `~/.local/bin/pkg` and the [package configuration](dotfiles/link/.config/pkg) to files under `~/.config/pkg`.
 
-```bash
-sudo pacman -S git python base-devel
-git clone https://github.com/vapenyk/.dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-./dots/dots.py apply pkg     # symlinks for the package manager (first run only)
-~/.local/bin/pkg sync --exclude intel-ultra-125h ly-tty       # install packages + lay out the rest
-reboot
-```
+If you used the older Hyprland setup, move its `~/.config/pkg` aside before applying this setup. Dots links individual files, so old package lists and sync hooks would otherwise still be present. If dots reports a conflict for the existing `pkg` executable or another dotfile, review it at the prompt.
 
-`pkg sync` ends with `after-sync.sh`, which runs `dots apply all`, enables services, clones/updates mshell and runs `mise install`. If `dots` needs a decision on a file, run `./dots/dots.py apply` by hand.
-
-After the reboot, in the Hyprland session (gh and rbw need the keyring and pinentry):
+From the checkout, in Bash or Zsh:
 
 ```bash
-~/.dotfiles/scripts/post-install.sh   # rbw, gh, agent skills, MCP servers, ollama model
+sudo pacman -Syu --needed python
+./dotfiles/dots apply
+export PATH="$HOME/.local/bin:$PATH"
+pkg groups
+pkg sync --strict-hooks base apps flatpak audio virtualization ollama
 ```
 
-Before that, put these notes in Bitwarden (key on the first line): `penpot-mcp-token`, `context7-api-key`.
+The linked Zsh config adds `~/.local/bin` to `PATH` in new Zsh sessions. After a successful sync, the selected groups' hooks configure the login shell and Ollama.
 
-After `git pull` run `./dots/dots.py apply all` again (or just `pkg sync`).
+Run `pkg sync --strict-hooks docker` to install Docker and enable its service. To also grant your account access to the Docker socket, run `DOCKER_ADD_USER_TO_GROUP=1 pkg sync --strict-hooks docker` and sign in again. The Docker group grants root-level access through the socket.
 
-## tools
+## Package providers
 
-- **[dots](./dots/README.md)** — lays the folders above out: symlinks, copies, diffs, 3-way merge, hooks. A single Python file driven by `dots.toml`. [MIT](./dots/LICENSE.md)
-- **[pkg](./pkg/README.md)** — a single-file, declarative package manager wrapper, inspired by pacdef/metapac. [MIT](./pkg/LICENSE.md)
+`pkg sync` prepares only the providers needed by the selected groups. It installs `paru` from the configured pacman repositories when available and builds it from the AUR otherwise. When Flatpak is missing, `pkg` installs it with pacman. It also ensures the per-user Flathub remote exists, including when Flatpak is already installed.
 
-System files (`system/`, currently the ollama override) are applied to `/` with sudo as part of `apply all`.
+The `apps` group lists Mise tools in [`apps.toml`](dotfiles/link/.config/pkg/packages/apps.toml). During sync, `mise use --global` installs and activates them through the user's global Mise config. If an older checkout left a dangling `~/.config/mise/config.toml` symlink to the former repo file, remove the dangling link before syncing. Pkg uses an existing `mise` executable when available. Otherwise it installs the package with pacman or uses the [official mise installer](https://mise.jdx.dev/installing-mise.html#install-script-mise-run) to place the executable in `~/.local/bin` if the package is unavailable.
 
-## Asus VIVOBOOK 15 OLED S5506
+The [provider configuration](dotfiles/link/.config/pkg/backends.toml) defines the installation, removal, and discovery commands. The files in [`packages/`](dotfiles/link/.config/pkg/packages) declare what to install.
 
-Add a kernel parameter for xe graphics.
+## Reference
 
-Add `i915.force_probe=!7d55 xe.force_probe=7d55`
+- [pkg](dotfiles/link/.local/bin/README.md)
+- [dots](dotfiles/README.md)
 
-## thanks
+## License
 
-[codeberg.org/zacoons/dots](https://codeberg.org/zacoons/dots) for inspiration.
-
-## license
-
-[MIT](LICENSE.md)
+[MIT](LICENSE.md). Dots was inspired by [zacoons/dots](https://codeberg.org/zacoons/dots).

@@ -1,0 +1,47 @@
+[group]
+display = "Audio"
+priority = 40
+
+[pacman]
+packages = [
+    # Audio stack
+    "pipewire",
+    "pipewire-alsa",
+    "pipewire-pulse",
+    "wireplumber",
+
+    # Audio applications
+    "pavucontrol",
+    "carla",
+    "qpwgraph",
+    "helvum",
+    "easyeffects",
+
+    # Audio plugins
+    "lsp-plugins-clap",
+    "lsp-plugins-ladspa",
+    "lsp-plugins-lv2",
+    "lsp-plugins-vst",
+    "lsp-plugins-vst3",
+    "x42-plugins-lv2",
+    "calf",
+    "zam-plugins-clap",
+    "zam-plugins-ladspa",
+    "zam-plugins-lv2",
+    "zam-plugins-vst3",
+    "distrho-ports",
+    "dragonfly-reverb",
+]
+
+[paru]
+packages = [
+    "zl-equalizer-bin",
+    "zl-compressor-bin",
+    "polarity-md-vst3",
+    "fire-vst3-bin",
+    "jsinflator-vst3",
+    "peakeater-git",
+    "graillon-free",
+    "neural-amp-modeler-lv2",
+    "tal-vocoder-vst3-bin",
+]

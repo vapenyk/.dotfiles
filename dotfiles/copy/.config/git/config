@@ -1,0 +1,13 @@
+[core]
+  editor = micro
+[init]
+  defaultBranch = main
+[user]
+  useConfigOnly = true
+[commit]
+  gpgSign = true
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  defaultKeyCommand = "sh -c 'key=$(/usr/bin/rbw get signingkey) && test -n \"$key\" && printf \"key::%s\\n\" \"$key\"'"
+  allowedSignersFile = ~/.ssh/allowed_signers

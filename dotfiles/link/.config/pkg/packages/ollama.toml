@@ -1,0 +1,10 @@
+[group]
+display = "Ollama"
+priority = 60
+
+[pacman]
+packages = [
+    "ollama",
+    "ollama-vulkan",
+    "vulkan-intel",
+]

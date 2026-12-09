@@ -1,0 +1,10 @@
+[group]
+display = "Docker (optional)"
+priority = 70
+
+[pacman]
+packages = [
+    "docker",
+    "docker-compose",
+    "docker-buildx",
+]
