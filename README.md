@@ -6,15 +6,15 @@ The CachyOS setup lives in [`dotfiles/`](dotfiles). `link/` holds files linked i
 
 If you used the older Hyprland setup, move its `~/.config/pkg` aside before applying this setup. Dots links individual files, so old package lists and sync hooks would otherwise still be present. If dots reports a conflict for the existing `pkg` executable or another dotfile, review it at the prompt.
 
-From the checkout, in Bash or Zsh:
+Clone the repository and run the setup script:
 
 ```bash
-sudo pacman -Syu --needed python
-./dotfiles/dots apply
-export PATH="$HOME/.local/bin:$PATH"
-pkg groups
-pkg sync --strict-hooks base apps flatpak audio virtualization ollama
+git clone https://github.com/vapenyk/.dotfiles.git
+cd .dotfiles
+./setup.sh
 ```
+
+`setup.sh` installs `git` and `python`, applies the dotfiles with `dots`, then syncs the `base`, `apps`, `flatpak`, `audio`, `virtualization`, and `ollama` groups.
 
 The linked Zsh config adds `~/.local/bin` to `PATH` in new Zsh sessions. After a successful sync, the selected groups' hooks configure the login shell and Ollama.
 
