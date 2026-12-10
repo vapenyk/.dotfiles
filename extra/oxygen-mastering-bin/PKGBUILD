@@ -1,0 +1,50 @@
+pkgname=oxygen-mastering-bin
+pkgver=1.2.2
+pkgrel=1
+pkgdesc='oXygen mastering suite with EQ, multiband compression, stereo imaging and a maximizer (VST3)'
+arch=('x86_64')
+url='https://github.com/Wamphyre/oXygen'
+license=('BSD-3-Clause AND AGPL-3.0-only AND GPL-3.0-only')
+depends=(
+  'glibc>=2.38'
+  'libstdc++>=13.2'
+  'libgcc'
+  'fontconfig'
+  'freetype2'
+  'libx11'
+  'libxcursor'
+  'libxext'
+  'libxinerama'
+  'libxrandr'
+  'libxss'
+)
+options=('!strip' '!debug')
+
+_release_commit=1d18914d8382fcf62b34a36f7f92aa046bd9a9e6
+_juce_commit=f72bad64d29715216226685810c5196bd0d79d77
+_oxygensrc="https://raw.githubusercontent.com/Wamphyre/oXygen/$_release_commit"
+_jucesrc="https://raw.githubusercontent.com/juce-framework/JUCE/$_juce_commit"
+
+source=(
+  "$url/releases/download/v$pkgver/oXygen-$pkgver-linux-x86_64.zip"
+  "oXygen-LICENSE::$_oxygensrc/LICENSE"
+  "$_oxygensrc/THIRD_PARTY_NOTICES.md"
+  "JUCE-LICENSE.md::$_jucesrc/LICENSE.md"
+  "VST3-SDK-LICENSE.txt::$_jucesrc/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt"
+)
+sha256sums=(
+  'cf332f188c92a0a9e68c0020c6f795c50cd3ef2efea63ab6d618c304a3432812'
+  '164b3e9f95fde18ac1b152e50f37319abdaeb6b479cb6b5a4dffb8d2a1989bd2'
+  '1c83e81055fc98b2cbdfc1aedf131a6a7654352088adefa6770e41286b9656a9'
+  'bd6c0c659acdc0995710a7c4591de4c8b3eb3edc78172576cdef313c856827b1'
+  'b8f97584fe732983e7924221e6afc6f7355556fe28e6f494352a40f68aadb309'
+)
+
+package() {
+  cd "$srcdir"
+  install -d "$pkgdir/usr/lib/vst3"
+  cp -a oXygen.vst3 "$pkgdir/usr/lib/vst3/"
+  install -Dm644 oXygen-LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -m644 THIRD_PARTY_NOTICES.md JUCE-LICENSE.md VST3-SDK-LICENSE.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/"
+}
