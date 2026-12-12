@@ -18,6 +18,7 @@ packages = [
     "helvum",
     "easyeffects",
     "reaper",
+    "reapack",
     "yabridge",
     "yabridgectl",
 
@@ -36,6 +37,11 @@ packages = [
     "distrho-ports",
     "dragonfly-reverb",
     "surge-xt-vst3",
+
+    # Build dependencies
+    "asio",
+    "cmake",
+    "meson",
 ]
 
 [paru]
