@@ -9,6 +9,9 @@ packages = [
     "kitty",
     "zed",
 
+    # KDE themes
+    "oxygen",
+
     # Command-line tools
     "bat",
     "btop",
