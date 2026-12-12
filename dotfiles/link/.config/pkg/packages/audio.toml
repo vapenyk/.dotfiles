@@ -7,6 +7,7 @@ packages = [
     # Audio stack
     "pipewire",
     "pipewire-alsa",
+    "pipewire-jack",
     "pipewire-pulse",
     "wireplumber",
 
@@ -16,6 +17,9 @@ packages = [
     "qpwgraph",
     "helvum",
     "easyeffects",
+    "reaper",
+    "yabridge",
+    "yabridgectl",
 
     # Audio plugins
     "lsp-plugins-clap",
@@ -36,13 +40,14 @@ packages = [
 
 [paru]
 packages = [
-    "zl-equalizer-bin",
+    # "vital-synth",
+    "zl-equalizer-vst3-bin",
     "zl-compressor-bin",
     "polarity-md-vst3",
     "fire-vst3-bin",
-    "jsinflator-vst3",
-    "peakeater-git",
+    # "jsinflator-vst3",
+    # "peakeater-git",
     "graillon-free",
-    "neural-amp-modeler-lv2",
+    # "neural-amp-modeler-lv2",
     "tal-vocoder-vst3-bin",
 ]
